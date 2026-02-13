@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Reminder App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<h2>Smart Reminder App</h2>
+
+<div class="form">
+
+<input id="task" placeholder="Enter task">
+
+<input id="locationName" placeholder="Location" readonly>
+
+<input type="hidden" id="lat">
+<input type="hidden" id="lng">
+
+<input type="datetime-local" id="time">
+
+<select id="priority">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<button onclick="saveReminder()">Save Reminder</button>
+
+</div>
+
+<!-- Search Bar -->
+<input id="searchBox" placeholder="Search location">
+<button onclick="searchLocation()">Search</button>
+
+<!-- Map -->
+<div id="map"></div>
+
+<button onclick="getCurrentLocation()">Use My Location</button>
+
+<h3>Saved Reminders</h3>
+<ul id="list"></ul>
+
+<script src="map.js"></script>
+<script src="app.js"></script>
+<script src="reminderEngine.js"></script>
+
+</body>
+</html>
