@@ -1,7 +1,8 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Smart Reminder App</title>
+    
 
     <link rel="stylesheet" href="style.css">
 
@@ -12,16 +13,15 @@
 
 <body>
 
-<h2>Smart Reminder App</h2>
+<div class="hero-title">
+    <h1>REMINDLY</h1>
+    <p>Plan smarter • Remember better • Never miss what matters</p>
+</div>
 
 <div class="form">
 
 <input id="task" placeholder="Enter task">
 
-<input id="locationName" placeholder="Location" readonly>
-
-<input type="hidden" id="lat">
-<input type="hidden" id="lng">
 
 <input type="datetime-local" id="time">
 
@@ -31,9 +31,6 @@
 <option>High</option>
 </select>
 
-<button onclick="saveReminder()">Save Reminder</button>
-
-</div>
 
 <!-- Search Bar -->
 <input id="searchBox" placeholder="Search location">
@@ -43,13 +40,22 @@
 <div id="map"></div>
 
 <button onclick="getCurrentLocation()">Use My Location</button>
-
+<button onclick="saveReminder()">Save Reminder</button>
 <h3>Saved Reminders</h3>
-<ul id="list"></ul>
+<div id="savedReminders" class="reminderGrid"></div>
+
 
 <script src="map.js"></script>
 <script src="app.js"></script>
 <script src="reminderEngine.js"></script>
+
+</div>
+
+
+
+
+</body>
+</html>
 
 </body>
 </html>

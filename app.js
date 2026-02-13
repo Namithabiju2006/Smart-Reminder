@@ -1,28 +1,78 @@
+// Ask permission when page loads
+if ("Notification" in window) {
+    if (Notification.permission !== "granted") {
+        Notification.requestPermission();
+    }
+}
 function saveReminder(){
 
-let task = document.getElementById("task").value;
-let location = document.getElementById("locationName").value;
-let time = document.getElementById("time").value;
-let priority = document.getElementById("priority").value;
+    let text = document.getElementById("task").value;
+    let location = document.getElementById("locationName").value;
+    let time = document.getElementById("time").value;
+    let priority = document.getElementById("priority").value;
 
-let reminder = {task, location, time, priority};
+    if(text === "") {
+        alert("Enter reminder text!");
+        return;
+    }
 
-let reminders = JSON.parse(localStorage.getItem("reminders")) || [];
-reminders.push(reminder);
+    let reminders = JSON.parse(localStorage.getItem("reminders")) || [];
 
-localStorage.setItem("reminders", JSON.stringify(reminders));
+    let reminder = {
+        id: Date.now(),
+        text,
+        location,
+        time,
+        priority
+    };
 
-displayReminders();
+    reminders.push(reminder);
+
+    localStorage.setItem("reminders", JSON.stringify(reminders));
+
+    displayReminders();
+
+    document.getElementById("task").value="";
 }
-
 function displayReminders(){
-let reminders = JSON.parse(localStorage.getItem("reminders")) || [];
-let list = document.getElementById("list");
-list.innerHTML="";
 
-reminders.forEach(r=>{
-    list.innerHTML += `<li>${r.task} - ${r.location} (${r.priority})</li>`;
-});
+    let container = document.getElementById("savedReminders");
+    container.innerHTML = "";
+
+    let reminders = JSON.parse(localStorage.getItem("reminders")) || [];
+
+    reminders.forEach(r => {
+
+        let card = document.createElement("div");
+        card.className = "reminderCard";
+
+        // Priority color
+        let color = "#2563EB";
+        if(r.priority==="High") color="#EF4444";
+        if(r.priority==="Medium") color="#F59E0B";
+        if(r.priority==="Low") color="#10B981";
+
+        card.style.borderLeftColor = color;
+
+        card.innerHTML = `
+            <div class="reminderTitle">${r.text}</div>
+            <div class="reminderLocation">📍 ${r.location || "No location"}</div>
+            <div class="reminderTime">⏰ ${r.time || "No time set"}</div>
+            <button class="deleteBtn" onclick="deleteReminder(${r.id})">Delete</button>
+        `;
+
+        container.appendChild(card);
+    });
 }
+function deleteReminder(id){
 
-displayReminders();
+    let reminders = JSON.parse(localStorage.getItem("reminders")) || [];
+
+    reminders = reminders.filter(r => r.id !== id);
+
+    localStorage.setItem("reminders", JSON.stringify(reminders));
+
+    displayReminders();
+}
+window.onload = displayReminders;
+
